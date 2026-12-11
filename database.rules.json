@@ -1,0 +1,48 @@
+{
+  "rules": {
+    "admins": {
+      ".read": false,
+      ".write": false
+    },
+
+    "game": {
+      ".read": true,
+      "stage": {
+        ".write": "auth != null && root.child('admins').child(auth.uid).exists()",
+        ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 9"
+      },
+      "votes": {
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid && root.child('players').child($uid).exists()",
+          ".validate": "newData.isBoolean()"
+        }
+      }
+    },
+
+    "players": {
+      "$uid": {
+        ".read": true,
+        ".write": "auth != null && auth.uid === $uid",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 10"
+        },
+        "$other": {
+          ".validate": "false"
+        }
+      }
+    },
+
+    "private": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || root.child('admins').child(auth.uid).exists())",
+        ".write": "auth != null && root.child('admins').child(auth.uid).exists()",
+        "role": {
+          ".validate": "newData.isString() && (newData.val() == 'human' || newData.val() == 'ghost' || newData.val() == 'witch')"
+        },
+        "$other": {
+          ".validate": "false"
+        }
+      }
+    }
+  }
+}
