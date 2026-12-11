@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>할로윈 실시간 예제 (고급)</title>
+  <!-- 외부 라이브러리 -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    body { font-family: sans-serif; background: #161616; color: #eee; margin: 0; padding: 24px; text-align: center; }
+    .view { display: none; }
+    .view.on { display: block; }
+    h1 { color: #f80; }
+    .big { font-size: 5rem; font-weight: bold; color: #f80; margin: 16px 0; }
+    button { font-size: 1.1rem; padding: 12px 20px; margin: 6px; border: 0; border-radius: 8px; cursor: pointer; }
+    input, select { font-size: 1rem; padding: 8px; margin: 4px; border-radius: 6px; border: 0; }
+    .btn-go { background: #f80; color: #111; }
+    .btn-gray { background: #444; color: #eee; }
+    #qr { background: #fff; display: inline-block; padding: 10px; margin-top: 12px; }
+    .msg { color: #9f9; min-height: 1.5em; }
+    .err { color: #f66; min-height: 1.5em; }
+    nav a { color: #aaa; margin: 0 8px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#tv">TV</a> | <a href="#mobile">폰</a> | <a href="#admin">관리자</a>
+  </nav>
+
+  <!-- ① TV 화면 (#tv) -->
+  <section id="view-tv" class="view">
+    <h1>📺 TV 화면</h1>
+    <p>현재 단계</p>
+    <div class="big" id="stageNum">0</div>
+    <p>투표 수: <b id="voteCount">0</b> / 참가자: <b id="playerCount">0</b>명</p>
+    <p id="playerList"></p>
+    <p>휴대폰으로 QR을 스캔하세요</p>
+    <div id="qr"></div>
+  </section>
+
+  <!-- ② 휴대폰 화면 (#mobile) -->
+  <section id="view-mobile" class="view">
+    <h1>📱 휴대폰</h1>
+    <p>현재 단계: <b id="stageMine">0</b></p>
+    <p>내 이름: <input id="nameInput" maxlength="10" placeholder="최대 10자"> <button class="btn-gray" id="nameSave">저장</button></p>
+    <p>내 역할: <b id="myRole">(로그인 중)</b></p>
+    <button class="btn-go" id="voteOn">투표하기</button>
+    <button class="btn-gray" id="voteOff">취소</button>
+    <p class="msg" id="mobileMsg"></p>
+  </section>
+
+  <!-- ③ 관리자 화면 (#admin) -->
+  <section id="view-admin" class="view">
+    <h1>🛠️ 관리자</h1>
+    <div id="loginBox">
+      <input id="email" type="email" placeholder="관리자 이메일"><br>
+      <input id="pw" type="password" placeholder="비밀번호"><br>
+      <button class="btn-go" id="loginBtn">로그인</button>
+      <p class="err" id="loginErr"></p>
+    </div>
+    <div id="adminBox" style="display:none">
+      <p>로그인됨: <span id="whoami"></span></p>
+      <button class="btn-gray" id="prevBtn">− 1 단계</button>
+      <button class="btn-go" id="nextBtn">+ 1 단계</button>
+      <button class="btn-gray" id="logoutBtn">로그아웃</button>
+      <p class="err" id="adminErr"></p>
+      <h3>참가자 역할 배정</h3>
+      <div id="playerBox"></div>
+    </div>
+  </section>
+
+  <!-- 앱 코드: 순서가 중요합니다. config → common → 화면별 파일 -->
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/tv.js"></script>
+  <script src="js/mobile.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
